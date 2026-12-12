@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Royal Spice Restaurant</title>
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background:
+    #f5f5f5;
+
+    color: #222;
+
+}
+
+
+header {
+
+    background:
+    #111827;
+
+    color: white;
+
+    padding: 25px;
+
+    text-align: center;
+
+}
+
+
+header h1 {
+
+    margin: 0;
+
+    font-size: 30px;
+
+}
+
+
+header p {
+
+    margin: 8px 0 0;
+
+}
+
+
+.container {
+
+    width: 92%;
+
+    max-width: 1000px;
+
+    margin: 25px auto;
+
+}
+
+
+.menu {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
+
+    gap: 18px;
+
+}
+
+
+.food {
+
+    background: white;
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    box-shadow:
+    0 3px 12px
+    rgba(0,0,0,0.08);
+
+}
+
+
+.food h3 {
+
+    margin-top: 0;
+
+}
+
+
+.price {
+
+    font-weight: bold;
+
+    font-size: 18px;
+
+}
+
+
+.add-btn {
+
+    background:
+    #16a34a;
+
+    color: white;
+
+    border: none;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+}
+
+
+.add-btn:hover {
+
+    background:
+    #15803d;
+
+}
+
+
+.cart {
+
+    margin-top: 30px;
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+}
+
+
+.cart-item {
+
+    display: flex;
+
+    justify-content:
+    space-between;
+
+    align-items: center;
+
+    padding: 12px 0;
+
+    border-bottom:
+    1px solid #eee;
+
+    gap: 10px;
+
+}
+
+
+.quantity {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+.quantity button {
+
+    width: 30px;
+
+    height: 30px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+}
+
+
+.form-group {
+
+    margin-top: 15px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    font-weight: bold;
+
+    margin-bottom: 6px;
+
+}
+
+
+.form-group input {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 8px;
+
+}
+
+
+.total {
+
+    text-align: right;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    margin-top: 20px;
+
+}
+
+
+.place-btn {
+
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 14px;
+
+    background:
+    #d97706;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+}
+
+
+.admin-link {
+
+    display: block;
+
+    text-align: center;
+
+    margin-top: 20px;
+
+}
+
+
+.admin-link a {
+
+    color: #2563eb;
+
+    text-decoration: none;
+
+}
+
+
+.empty {
+
+    text-align: center;
+
+    padding: 20px;
+
+    color: #666;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>🍽️ Royal Spice Restaurant</h1>
+
+<p>Fresh Food • Great Taste</p>
+
+</header>
+
+
+<div class="container">
+
+
+<h2>Our Menu</h2>
+
+
+<div class="menu">
+
+
+<div class="food">
+
+<h3>Veg Momos</h3>
+
+<p>Steamed vegetable momos</p>
+
+<p class="price">₹99</p>
+
+<button
+class="add-btn"
+onclick="addItem('Veg Momos', 99)">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+<div class="food">
+
+<h3>Classic Burger</h3>
+
+<p>Fresh classic burger</p>
+
+<p class="price">₹129</p>
+
+<button
+class="add-btn"
+onclick="addItem('Classic Burger', 129)">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+<div class="food">
+
+<h3>Chicken Biryani</h3>
+
+<p>Special restaurant biryani</p>
+
+<p class="price">₹180</p>
+
+<button
+class="add-btn"
+onclick="addItem('Chicken Biryani', 180)">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+<div class="food">
+
+<h3>White Sauce Pasta</h3>
+
+<p>Creamy white sauce pasta</p>
+
+<p class="price">₹159</p>
+
+<button
+class="add-btn"
+onclick="addItem('White Sauce Pasta', 159)">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+<div class="food">
+
+<h3>Masala Dosa</h3>
+
+<p>South Indian special dosa</p>
+
+<p class="price">₹119</p>
+
+<button
+class="add-btn"
+onclick="addItem('Masala Dosa', 119)">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+<div class="food">
+
+<h3>Cold Coffee</h3>
+
+<p>Chilled creamy coffee</p>
+
+<p class="price">₹109</p>
+
+<button
+class="add-btn"
+onclick="addItem('Cold Coffee', 109)">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+</div>
+
+
+<div class="cart">
+
+<h2>🛒 Your Cart</h2>
+
+
+<div id="cartItems">
+
+<div class="empty">
+
+Cart is empty.
+
+</div>
+
+</div>
+
+
+<div class="total">
+
+Total:
+₹<span id="total">0</span>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Customer Name
+</label>
+
+<input
+type="text"
+id="customerName"
+placeholder="Enter customer name">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Table Number
+</label>
+
+<input
+type="text"
+id="tableNumber"
+placeholder="Enter table number">
+
+</div>
+
+
+<button
+class="place-btn"
+onclick="placeOrder()">
+
+🔔 Place Order
+
+</button>
+
+
+</div>
+
+
+<div class="admin-link">
+
+<a href="/orders-page">
+
+Admin / View Orders
+
+</a>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+let cart = [];
+
+
+function addItem(name, price) {
+
+    const existing =
+    cart.find(
+        item => item.name === name
+    );
+
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+
+            name: name,
+
+            price: price,
+
+            quantity: 1
+
+        });
+
+    }
+
+
+    renderCart();
+
+}
+
+
+function increaseItem(index) {
+
+    cart[index].quantity++;
+
+    renderCart();
+
+}
+
+
+function decreaseItem(index) {
+
+    if (
+        cart[index].quantity > 1
+    ) {
+
+        cart[index].quantity--;
+
+    } else {
+
+        cart.splice(
+            index,
+            1
+        );
+
+    }
+
+
+    renderCart();
+
+}
+
+
+function removeItem(index) {
+
+    cart.splice(
+        index,
+        1
+    );
+
+    renderCart();
+
+}
+
+
+function renderCart() {
+
+    const container =
+    document.getElementById(
+        "cartItems"
+    );
+
+
+    if (cart.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="empty">
+                Cart is empty.
+            </div>
+
+        `;
+
+
+        document.getElementById(
+            "total"
+        ).textContent = "0";
+
+
+        return;
+
+    }
+
+
+    let total = 0;
+
+
+    container.innerHTML =
+    cart.map(
+        (item, index) => {
+
+            const itemTotal =
+            item.price *
+            item.quantity;
+
+
+            total += itemTotal;
+
+
+            return `
+
+                <div class="cart-item">
+
+                    <div>
+
+                        <strong>
+                            ${escapeHTML(item.name)}
+                        </strong>
+
+                        <br>
+
+                        ₹${item.price}
+                        ×
+                        ${item.quantity}
+
+                    </div>
+
+
+                    <div class="quantity">
+
+                        <button
+                        onclick="decreaseItem(${index})">
+
+                        −
+
+                        </button>
+
+
+                        <span>
+                            ${item.quantity}
+                        </span>
+
+
+                        <button
+                        onclick="increaseItem(${index})">
+
+                        +
+
+                        </button>
+
+
+                        <button
+                        onclick="removeItem(${index})">
+
+                        ✕
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+    ).join("");
+
+
+    document.getElementById(
+        "total"
+    ).textContent =
+    total.toFixed(2);
+
+}
+
+
+async function placeOrder() {
+
+
+    if (cart.length === 0) {
+
+        alert(
+            "Please add items to cart."
+        );
+
+        return;
+
+    }
+
+
+    const customerName =
+    document.getElementById(
+        "customerName"
+    ).value.trim();
+
+
+    const tableNumber =
+    document.getElementById(
+        "tableNumber"
+    ).value.trim();
+
+
+    if (!customerName) {
+
+        alert(
+            "Please enter customer name."
+        );
+
+        return;
+
+    }
+
+
+    if (!tableNumber) {
+
+        alert(
+            "Please enter table number."
+        );
+
+        return;
+
+    }
+
+
+    const total =
+    cart.reduce(
+
+        (sum, item) =>
+
+        sum +
+        (
+            item.price *
+            item.quantity
+        ),
+
+        0
+
+    );
+
+
+    try {
+
+
+        const response =
+        await fetch(
+            "/place_order",
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type":
+                    "application/json"
+
+                },
+
+                body:
+                JSON.stringify({
+
+                    customer_name:
+                    customerName,
+
+                    table_number:
+                    tableNumber,
+
+                    items:
+                    cart,
+
+                    total_amount:
+                    total
+
+                })
+
+            }
+        );
+
+
+        const data =
+        await response.json();
+
+
+        if (!data.success) {
+
+            alert(
+                data.message ||
+                "Order failed."
+            );
+
+            return;
+
+        }
+
+
+        alert(
+
+            "Order placed successfully!\n\n" +
+
+            "Order ID: " +
+            data.order_id
+
+        );
+
+
+        cart = [];
+
+
+        renderCart();
+
+
+        document.getElementById(
+            "customerName"
+        ).value = "";
+
+
+        document.getElementById(
+            "tableNumber"
+        ).value = "";
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Server error. Please try again."
+        );
+
+    }
+
+}
+
+
+function escapeHTML(value) {
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+renderCart();
+
+
+</script>
+
+
+</body>
+
+</html>

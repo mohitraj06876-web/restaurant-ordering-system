@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Admin - Orders</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #222;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1200px;
+            margin: 25px auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .topbar h2 {
+            margin: 0;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .refresh {
+            background: #2563eb;
+        }
+
+        .home {
+            background: #374151;
+        }
+
+        .orders {
+            display: grid;
+            gap: 18px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .order-id {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .status {
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .preparing {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .ready {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .completed {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .detail {
+            background: #f9fafb;
+            padding: 13px;
+            border-radius: 9px;
+        }
+
+        .label {
+            display: block;
+            color: #6b7280;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            font-weight: bold;
+        }
+
+        .items {
+            margin-top: 18px;
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 9px;
+        }
+
+        .items h3 {
+            margin-top: 0;
+        }
+
+        .items ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+
+        .items li {
+            margin: 6px 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .actions select {
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .update-btn {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .empty {
+            background: white;
+            padding: 45px 20px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .error {
+            display: none;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 9px;
+            margin-bottom: 15px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+
+<body>
+
+<header>
+    <h1>🍽️ Restaurant Admin</h1>
+    <p>Order Management System</p>
+</header>
+
+
+<div class="container">
+
+    <div class="topbar">
+
+        <h2>📋 All Orders</h2>
+
+        <div class="buttons">
+
+            <a href="/" class="btn home">
+                🏠 Customer Page
+            </a>
+
+            <button
+                class="btn refresh"
+                onclick="loadOrders()">
+                🔄 Refresh
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="errorBox"
+        class="error">
+    </div>
+
+
+    <div
+        id="ordersContainer"
+        class="orders">
+
+        <div class="loading">
+            Loading orders...
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+async function loadOrders() {
+
+    const container =
+        document.getElementById("ordersContainer");
+
+    const errorBox =
+        document.getElementById("errorBox");
+
+
+    errorBox.style.display = "none";
+
+    container.innerHTML = `
+        <div class="loading">
+            Loading orders...
+        </div>
+    `;
+
+
+    try {
+
+        const response =
+            await fetch("/orders");
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            throw new Error(
+                data.message || "Unable to load orders."
+            );
+
+        }
+
+
+        const orders = data.orders || [];
+
+
+        if (orders.length === 0) {
+
+            container.innerHTML = `
+                <div class="empty">
+
+                    <h2>📭 No Orders Yet</h2>
+
+                    <p>
+                        New customer orders will appear here.
+                    </p>
+
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        container.innerHTML = "";
+
+
+        orders.forEach(order => {
+
+            const card =
+                document.createElement("div");
+
+            card.className = "order-card";
+
+
+            const status =
+                order.status || "Pending";
+
+
+            const statusClass =
+                status.toLowerCase();
+
+
+            let itemsHTML = "";
+
+
+            if (Array.isArray(order.items)) {
+
+                order.items.forEach(item => {
+
+                    if (typeof item === "object") {
+
+                        const name =
+                            item.name || "Item";
+
+                        const quantity =
+                            item.quantity || 1;
+
+                        const price =
+                            item.price || 0;
+
+
+                        itemsHTML += `
+                            <li>
+                                ${escapeHTML(name)}
+                                × ${quantity}
+                                — ₹${Number(price).toFixed(2)}
+                            </li>
+                        `;
+
+                    } else {
+
+                        itemsHTML += `
+                            <li>
+                                ${escapeHTML(item)}
+                            </li>
+                        `;
+
+                    }
+
+                });
+
+            } else {
+
+                itemsHTML = `
+                    <li>
+                        ${escapeHTML(order.items || "No items")}
+                    </li>
+                `;
+
+            }
+
+
+            card.innerHTML = `
+
+                <div class="order-header">
+
+                    <div class="order-id">
+                        🧾 Order #${order.id}
+                    </div>
+
+                    <div class="status ${statusClass}">
+                        ${escapeHTML(status)}
+                    </div>
+
+                </div>
+
+
+                <div class="details">
+
+
+                    <div class="detail">
+
+                        <span class="label">
+                            Customer Name
+                        </span>
+
+                        <span class="value">
+                            ${escapeHTML(
+                                order.customer_name || "-"
+                            )}
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <span class="label">
+                            Table Number
+                        </span>
+
+                        <span class="value">
+                            ${escapeHTML(
+                                order.table_number || "-"
+                            )}
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <span class="label">
+                            Total Amount
+                        </span>
+
+                        <span class="value">
+                            ₹${Number(
+                                order.total_amount || 0
+                            ).toFixed(2)}
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <span class="label">
+                            Order Time
+                        </span>
+
+                        <span class="value">
+                            ${escapeHTML(
+                                order.order_time || "-"
+                            )}
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <span class="label">
+                            Ready Time
+                        </span>
+
+                        <span class="value">
+                            ${escapeHTML(
+                                order.ready_time || "-"
+                            )}
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="items">
+
+                    <h3>
+                        🍴 Ordered Items
+                    </h3>
+
+                    <ul>
+                        ${itemsHTML}
+                    </ul>
+
+                </div>
+
+
+                <div class="actions">
+
+                    <select id="status-${order.id}">
+
+                        <option
+                            value="Pending"
+                            ${status === "Pending"
+                                ? "selected"
+                                : ""}>
+                            Pending
+                        </option>
+
+
+                        <option
+                            value="Preparing"
+                            ${status === "Preparing"
+                                ? "selected"
+                                : ""}>
+                            Preparing
+                        </option>
+
+
+                        <option
+                            value="Ready"
+                            ${status === "Ready"
+                                ? "selected"
+                                : ""}>
+                            Ready
+                        </option>
+
+
+                        <option
+                            value="Completed"
+                            ${status === "Completed"
+                                ? "selected"
+                                : ""}>
+                            Completed
+                        </option>
+
+
+                        <option
+                            value="Cancelled"
+                            ${status === "Cancelled"
+                                ? "selected"
+                                : ""}>
+                            Cancelled
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        class="update-btn"
+                        onclick="updateStatus(${order.id})">
+
+                        ✅ Update Status
+
+                    </button>
+
+                </div>
+
+            `;
+
+
+            container.appendChild(card);
+
+        });
+
+
+    } catch (error) {
+
+        console.error(error);
+
+
+        errorBox.textContent =
+            "Error: " + error.message;
+
+
+        errorBox.style.display = "block";
+
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <h2>⚠️ Orders Load नहीं हुए</h2>
+
+                <p>
+                    Please check that Flask server is running.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+async function updateStatus(orderId) {
+
+    const select =
+        document.getElementById(
+            "status-" + orderId
+        );
+
+
+    const status =
+        select.value;
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/update_status",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        order_id: orderId,
+
+                        status: status
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            alert(
+                data.message ||
+                "Status update failed."
+            );
+
+            return;
+
+        }
+
+
+        alert(
+            "Order status updated successfully!"
+        );
+
+
+        loadOrders();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Server error. Please try again."
+        );
+
+    }
+
+}
+
+
+function escapeHTML(value) {
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+// Load orders when page opens
+loadOrders();
+
+</script>
+
+</body>
+
+</html>
